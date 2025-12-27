@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Utkarsha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1b1b2f, #2f2f4f);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1, h2 {
+    color: #ffb6c1;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 17px;
+    margin: 20px 0;
+}
+
+.box {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 40px;
+    box-shadow: 0 0 25px rgba(255,182,193,0.25);
+}
+
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    width: 70%;
+    max-width: 300px;
+    font-size: 16px;
+    text-align: center;
+}
+
+button {
+    background: #ff6f91;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff3e6c;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px;
+    margin: 30px 0;
+    box-shadow: 0 0 20px rgba(255,255,255,0.25);
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #ff6f91;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.signature {
+    margin-top: 50px;
+    font-size: 18px;
+    color: #ffd1dc;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <h1>🔐 A Message From My Heart</h1>
+    <p>This link opens only when the heart recognises the name 💖</p>
+
+    <div class="box">
+        <h2>Enter the Password</h2>
+        <input type="password" id="pass" placeholder="Enter name">
+        <br>
+        <button onclick="unlock()">Decode</button>
+        <p id="error" style="color:#ff9aa2;"></p>
+    </div>
+
+    <div id="content" class="hidden">
+
+        <h2>Dear Utkarsha ❤️</h2>
+
+        <p>
+            I know we had a small fight last night…  
+            and I’m truly sorry for the hurt it caused.  
+            Please believe me — hurting you was never my intention.
+        </p>
+
+        <p>
+            In this chaotic, negative world,  
+            <strong>you are my only positive.</strong>  
+            Every second my heart, soul and mind  
+            give me only one answer — YOU.
+        </p>
+
+        <img src="pic1.jpeg">
+
+        <p>
+            These pictures are not just memories.  
+            They show what we mean to each other —  
+            the bond we built with love, effort and patience.
+        </p>
+
+        <p>
+            From a simple birthday wish  
+            to work calls, stations, cafés, rain walks and silly fights —  
+            we didn’t rush love…  
+            we *grew* into it.
+        </p>
+
+        <img src="pic2.jpeg">
+
+        <p>
+            Fights are part and parcel of relationships.  
+            Love is choosing to forgive and move forward together.
+        </p>
+
+        <p>
+            I never believed in love before you,  
+            but you changed everything.  
+            You stood like a wall when I was weak  
+            and gave me strength without even trying.
+        </p>
+
+        <p>
+            So this is me, sincerely saying —  
+            <strong>I am sorry.</strong>  
+            Please forgive me, my love.
+        </p>
+
+        <p>
+            Love always stays…  
+            and mine will always stay with you.
+        </p>
+
+        <div class="signature">
+            <p>Love you meri <strong>KajuKatli</strong> 🤍</p>
+            <p>Forever yours,<br>
+            <strong>Jigar ka Tukda – Tanush</strong> 🫂❤️</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function unlock() {
+    const password = document.getElementById("pass").value;
+    if (password === "UTKARSHA") {
+        document.getElementById("content").classList.remove("hidden");
+        document.querySelector(".box").style.display = "none";
+        document.getElementById("bgMusic").play();
+        startHearts();
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    } else {
+        document.getElementById("error").innerText = "Wrong password 💔 Try again.";
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
